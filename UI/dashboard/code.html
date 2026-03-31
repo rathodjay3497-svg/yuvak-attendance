@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Satsang Seva - Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-on-surface": "#f0f0fa",
+                        "primary-container": "#ff966e",
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#e1a90c",
+                        "surface": "#faf8ff",
+                        "inverse-primary": "#ffb59a",
+                        "outline-variant": "#dbc2b0",
+                        "secondary": "#005faf",
+                        "on-primary-fixed-variant": "#802a00",
+                        "tertiary-fixed": "#ffdfa0",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004786",
+                        "secondary-fixed-dim": "#a5c8ff",
+                        "on-tertiary-fixed": "#261a00",
+                        "on-secondary-container": "#003567",
+                        "primary": "#a83900",
+                        "error": "#ba1a1a",
+                        "on-background": "#191b22",
+                        "on-surface": "#191b22",
+                        "surface-bright": "#faf8ff",
+                        "secondary-container": "#54a0fe",
+                        "on-primary-fixed": "#380d00",
+                        "surface-container": "#ededf7",
+                        "on-secondary-fixed": "#001c3a",
+                        "surface-tint": "#a83900",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5c4300",
+                        "on-primary-container": "#7c2800",
+                        "outline": "#887364",
+                        "surface-container-high": "#e7e7f1",
+                        "surface-dim": "#d9d9e3",
+                        "primary-fixed": "#ffdbcf",
+                        "surface-container-low": "#f2f3fd",
+                        "tertiary": "#795900",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#ffb59a",
+                        "on-tertiary-container": "#594000",
+                        "surface-variant": "#e1e2ec",
+                        "inverse-surface": "#2e3038",
+                        "surface-container-highest": "#e1e2ec",
+                        "on-surface-variant": "#554336",
+                        "error-container": "#ffdad6",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#f8bd2a"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #faf8ff;
+            color: #191b22;
+        }
+        .editorial-shadow {
+            box-shadow: 0 12px 32px rgba(25, 27, 24, 0.06);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="transition-all duration-300 active:scale-95 text-orange-800 dark:text-orange-400">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-xl font-extrabold text-orange-900 dark:text-orange-500 font-manrope tracking-tight">Satsang Seva</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="close up professional portrait of a smiling community leader with a warm and approachable expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuEShBCnA-Wjf8T6sfbGdOONSjH0kKmsqu0UGel3ZPjoBOJU_ZgDJ3Vqn0_RKDJAWGJAe3g32BYB87xcKu_yRWsycaDE3q7ocGEy3y51x4cckflIktB0tpV93imyh1qRT-9qKdhVlXAnS1T27dBs3JcJdsBjd9ZwHQ8vzP-mbDF0nuA3Hlo4XOe3izaBi36fWOHIq5gSTiIsVX6hPIYGBAvwbSrjX-0EAIt4kMwOgwa-rUGSFBYuksZAke5XFsJYlVTlkgnZxtw4yL"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto space-y-8">
+<!-- Welcome Hero Section -->
+<section class="space-y-2">
+<p class="text-on-surface-variant font-medium tracking-wide font-label">JAI SWAMINARAYAN</p>
+<h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tighter">Admin Dashboard</h2>
+<div class="flex items-center gap-2 text-primary font-semibold">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+<span class="text-sm">Ahmedabad East Center</span>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Card: Total Yuvaks -->
+<div class="bg-surface-container-lowest p-6 rounded-full border border-outline-variant/10 editorial-shadow flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-primary-fixed rounded-xl">
+<span class="material-symbols-outlined text-primary" data-icon="groups">groups</span>
+</div>
+<span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+12%</span>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold">Total Yuvaks</p>
+<p class="text-3xl font-headline font-black text-on-surface">1,284</p>
+</div>
+</div>
+<!-- Card: Events -->
+<div class="bg-surface-container-lowest p-6 rounded-full border border-outline-variant/10 editorial-shadow flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-secondary-fixed rounded-xl">
+<span class="material-symbols-outlined text-secondary" data-icon="event_note">event_note</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold">Total Events</p>
+<p class="text-3xl font-headline font-black text-on-surface">24</p>
+</div>
+</div>
+<!-- Card: Groups -->
+<div class="bg-surface-container-lowest p-6 rounded-full border border-outline-variant/10 editorial-shadow flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-tertiary-fixed rounded-xl">
+<span class="material-symbols-outlined text-tertiary" data-icon="hub">hub</span>
+</div>
+</div>
+<div>
+<p class="text-on-surface-variant text-xs font-semibold">Total Groups</p>
+<p class="text-3xl font-headline font-black text-on-surface">18</p>
+</div>
+</div>
+<!-- Card: Attendance -->
+<div class="bg-primary p-6 rounded-full editorial-shadow flex flex-col justify-between h-40">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-white/20 rounded-xl">
+<span class="material-symbols-outlined text-white" data-icon="how_to_reg">how_to_reg</span>
+</div>
+</div>
+<div>
+<p class="text-white/80 text-xs font-semibold">Avg Attendance</p>
+<p class="text-3xl font-headline font-black text-white">87.4%</p>
+</div>
+</div>
+</div>
+<!-- Charts and Secondary Data -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Attendance Comparison Bar Chart -->
+<div class="md:col-span-2 bg-surface-container-low p-8 rounded-full">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-xl font-headline font-bold text-on-surface">Group-wise Attendance</h3>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="more_horiz">more_horiz</span>
+</div>
+<div class="flex items-end justify-between h-64 gap-4 px-2">
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary-container/40 rounded-t-xl relative group" style="height: 85%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-white text-[10px] px-2 py-1 rounded">85%</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">GR-A</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-xl relative group" style="height: 92%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-white text-[10px] px-2 py-1 rounded">92%</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">GR-B</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary-container/40 rounded-t-xl relative group" style="height: 70%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-white text-[10px] px-2 py-1 rounded">70%</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">GR-C</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary-container/40 rounded-t-xl relative group" style="height: 88%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-white text-[10px] px-2 py-1 rounded">88%</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">GR-D</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-secondary-container/40 rounded-t-xl relative group" style="height: 65%;">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-on-surface text-white text-[10px] px-2 py-1 rounded">65%</div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">GR-E</span>
+</div>
+</div>
+</div>
+<!-- Upcoming Birthdays -->
+<div class="bg-surface-container-low p-8 rounded-full flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-headline font-bold text-on-surface">Birthdays</h3>
+<span class="text-primary text-xs font-bold px-3 py-1 bg-primary-fixed rounded-full">Next 30 Days</span>
+</div>
+<div class="space-y-6 overflow-y-auto no-scrollbar max-h-64">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-black">HP</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Harsh Patel</p>
+<p class="text-xs text-on-surface-variant">May 12 (In 4 days)</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="cake">cake</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed font-black">SM</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Soham Mehta</p>
+<p class="text-xs text-on-surface-variant">May 15 (In 7 days)</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="cake">cake</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-black">RJ</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-on-surface">Ravi Joshi</p>
+<p class="text-xs text-on-surface-variant">May 28 (In 20 days)</p>
+</div>
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="cake">cake</span>
+</div>
+</div>
+<button class="mt-8 w-full py-3 text-sm font-bold text-primary hover:bg-primary-fixed transition-colors rounded-full">View All Birthdays</button>
+</div>
+</div>
+<!-- Recent Events Table/Grid -->
+<section class="pb-12">
+<div class="flex items-baseline justify-between mb-6">
+<h3 class="text-2xl font-headline font-extrabold text-on-surface">Recent Events</h3>
+<a class="text-sm font-bold text-secondary" href="#">View All Events</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Event 1 -->
+<div class="bg-surface-container-lowest p-1 rounded-full editorial-shadow overflow-hidden group">
+<div class="relative h-32 rounded-t-[2rem] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="vibrant spiritual gathering with warm lights and festive decorations in a grand hall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0W9YE9_UrYwPHJGDz-bSM4llQ0miT2Lb89O-9wrOLWMtFSptnRYTuX2Jg-lwjxH5u6ljsCSc81RnSMXdMhos276SiJzny45jfLh1OIpqpIElVqcMau2vjo9DJpWkLv09pHIcMWJFsjfVYi83spRCqnPGRPcE1kCTeI_zr6ZiT4pZ-J0nEujwMEte9hCvbr8C2eAEGZj8U0U3yNGV6hes75c_xicEhg5YS29YDixCKKyySzioLt4BzyZRXpX-kid2mDJaTJpv_x0PA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-6 text-white">
+<p class="text-[10px] font-bold opacity-80 uppercase tracking-widest">Sunday Sabha</p>
+<p class="font-bold">May 05, 2024</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold text-on-surface-variant">Attendance</span>
+<span class="text-sm font-black text-primary">92%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 92%;"></div>
+</div>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="bg-surface-container-lowest p-1 rounded-full editorial-shadow overflow-hidden group">
+<div class="relative h-32 rounded-t-[2rem] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="crowd of young people engaged in a seminar with soft stage lighting in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoYqRVcz1MonxrZhUkWVUvzCGd0vZtd9RYpV8eN0L1Zv5jSUmpBupO3LseJFoCqJ6343eu_Hj2NOHcCWCDIowOAcezLaXxtWCblLIKhGFcEnUaoZVw9qtcqVmJgTWND3YOE4c1p-Lgi7Wa9sGsAuWHvMhwgY0GfVUap6EQ8aP3ur_fzALEK1R-7Yb9x75Jjm8IQw9TqTenB6KMFOBtoWhkvpIrOF75iS_U2YNlN4TBXnNl3K1ppYuxBsdaJYJzGGudKI9IyoLE24ma"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-6 text-white">
+<p class="text-[10px] font-bold opacity-80 uppercase tracking-widest">Leadership Meet</p>
+<p class="font-bold">Apr 28, 2024</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold text-on-surface-variant">Attendance</span>
+<span class="text-sm font-black text-secondary">85%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 85%;"></div>
+</div>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="bg-surface-container-lowest p-1 rounded-full editorial-shadow overflow-hidden group">
+<div class="relative h-32 rounded-t-[2rem] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="close up of spiritual text and artifacts on a table with warm sunlight streaming through a window" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzOUyX55c2oyS4FR5fG_SXYfTkdDkxDS32hUdaYkjfYr-octVBz5IGVuVTIiANQA-aRuKLeIz2fKiy4FtY5iD-bktQFIiK3aNzDuKsWidreyruXsynVMmYXDJKMAcJeZj2uP88l1huS7Vww8W-Ji9JyvH80eoybUmZxHVLPVg_hCdZcwM_z0IsEtR68fiCoTX70NboZ8jYX5xu-wS8tJ0BuP3DbAdeyz8WJYhvtPMTMM4OHY3f7N_7AHJYsK-W7MrNBqYTAUtOqCw2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-6 text-white">
+<p class="text-[10px] font-bold opacity-80 uppercase tracking-widest">Regional Shibir</p>
+<p class="font-bold">Apr 21, 2024</p>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-center mb-4">
+<span class="text-xs font-semibold text-on-surface-variant">Attendance</span>
+<span class="text-sm font-black text-tertiary">78%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 78%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Role Specific Contextual Action (Leader View) -->
+<div class="fixed bottom-24 right-6 z-40">
+<button class="bg-primary text-white p-4 rounded-full shadow-2xl flex items-center gap-2 hover:scale-105 transition-transform active:scale-95 group">
+<span class="material-symbols-outlined" data-icon="how_to_reg">how_to_reg</span>
+<span class="text-sm font-bold pr-2">Mark Today's Attendance</span>
+</button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md rounded-t-3xl border-t border-orange-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center pb-safe pt-2 px-4 h-16">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-orange-100 dark:bg-orange-900/40 text-orange-900 dark:text-orange-200 rounded-xl px-3 py-1.5 transition-transform duration-200 scale-110" href="#">
+<span class="material-symbols-outlined filled-icon" data-icon="dashboard">dashboard</span>
+<span class="font-public-sans text-[11px] font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-orange-600" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-public-sans text-[11px] font-medium">Yuvaks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-orange-600" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-public-sans text-[11px] font-medium">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-orange-600" href="#">
+<span class="material-symbols-outlined" data-icon="how_to_reg">how_to_reg</span>
+<span class="font-public-sans text-[11px] font-medium">Mark</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-3 py-1.5 hover:text-orange-600" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-public-sans text-[11px] font-medium">Reports</span>
+</a>
+</div>
+</nav>
+<!-- Profile Drawer Placeholder (Visual only) -->
+<div class="hidden">
+<div class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[55]"></div>
+<aside class="fixed inset-y-0 left-0 z-[60] flex flex-col py-8 h-full w-80 rounded-r-2xl bg-slate-50 dark:bg-slate-950 shadow-2xl border-r border-slate-100 dark:border-slate-900">
+<div class="px-8 mb-8">
+<div class="h-16 w-16 rounded-full bg-primary-container mb-4 overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="close up professional portrait of a smiling community leader with a warm and approachable expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGGncKv0Gh3HkqAPozC1JVeOPan8-8rQti9_8dqGZKvviTJwDPdJt3k5INRm2KtsVe_YTkv40BpuKz1qoF24ZKEWZ7ionKbgaO_fSTK0ZWDZ_30poPwasngvkhHRgM6Xxc57KMi-gFQP8OeXO5FOIzi21w2rCmKfMcSn7mQYMlik-tpyS6XjrlVvRnMHj4ccxwF9w_JgLWfHwRPDnwLZg4JOErx14X5DMgad8xXU8Y7JL_Iyp7bxVUIVBkK5G_e1U5cfuFuH3XxOLu"/>
+</div>
+<h3 class="text-orange-900 font-black font-manrope">Kishore Sevak</h3>
+<p class="text-xs text-slate-600 dark:text-slate-400">Admin - Ahmedabad East</p>
+</div>
+<nav class="flex-1">
+<div class="space-y-1">
+<div class="flex items-center gap-4 py-3 bg-orange-50 dark:bg-orange-900/20 text-orange-900 dark:text-orange-100 border-l-4 border-orange-600 px-4">
+<span class="material-symbols-outlined" data-icon="person_outline">person_outline</span>
+<span class="font-manrope font-semibold">Personal Profile</span>
+</div>
+<div class="flex items-center gap-4 py-3 text-slate-600 dark:text-slate-400 pl-4 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-manrope font-semibold">Center Settings</span>
+</div>
+<div class="flex items-center gap-4 py-3 text-slate-600 dark:text-slate-400 pl-4 hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined" data-icon="sync">sync</span>
+<span class="font-manrope font-semibold">Sync Data</span>
+</div>
+</div>
+</nav>
+<div class="px-8 mt-auto">
+<button class="flex items-center gap-4 text-error font-bold">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</button>
+<p class="text-[10px] text-slate-400 mt-6">V1.2.0</p>
+</div>
+</aside>
+</div>
+</body></html>
